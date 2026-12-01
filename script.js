@@ -8,8 +8,6 @@ async function init() {
     savePokemonInfo(pokemonInfoList);
     renderPokemonInfo(pokemonInfoList);
     console.log(allPokemon);
-    console.log(pokemonInfoList);
-    console.log(singlePokemonTypes);
 }
 
 // holt die Namen und URLs der Pokemon
@@ -131,7 +129,6 @@ async function renderPokemonDetailsEvolution(currentPokemon) {
         let evolutionChainResponse = await fetch(speciesResponseJson.evolution_chain.url);
         let evolutionChainResponseJson = await evolutionChainResponse.json();
         currentPokemon.evolutionChainInfo = evolutionChainResponseJson;
-        console.log(evolutionChainResponseJson);
     }
     let currentEvolutionStage = currentPokemon.evolutionChainInfo.chain;
     while (currentEvolutionStage.evolves_to.length > 0) {
@@ -141,4 +138,15 @@ async function renderPokemonDetailsEvolution(currentPokemon) {
     evolutionChainList.push(currentEvolutionStage.species.name);
 
     console.log(evolutionChainList);
+}
+
+async function getPokemonDetailsEvolutionData(evolutionPokemonName) {
+    const foundPokemon = allPokemon.find((pokemon) => pokemon.name === evolutionPokemonName);
+    if (foundPokemon) {
+        return foundPokemon;
+    } else {
+        let pokemonEvolutionResponse = await fetch(`https://pokeapi.co/api/v2/pokemon/${evolutionPokemonName}`);
+        let pokemonEvolutionResponseJson = await pokemonEvolutionResponse.json();
+        return pokemonEvolutionResponseJson;
+    }
 }
