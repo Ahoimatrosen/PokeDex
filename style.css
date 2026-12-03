@@ -159,10 +159,18 @@ h1 {
 }
 
 .ability-box {
+    list-style: none;
     display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 8px;
+    align-items: start;
+    justify-content: start;
+    padding-left: 8px;
+}
+
+.details-abilities {
+    display: flex;
+    justify-content: start;
+    flex-direction: column;
+    padding: 0;
 }
 
 .tab-content {

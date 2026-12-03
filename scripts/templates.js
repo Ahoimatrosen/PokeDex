@@ -64,9 +64,11 @@ function getGeneralTableTemplate(currentPokemon) {
         <td><h4>${currentPokemon.weight / 10} kg</h4></td>
     </tr>
     <tr>
-        <th><h4>Abilities:</h4></th>
-        <td class="d-flex justify-content-between" id="details-abilities">
-            
+        <th class="d-flex"><h4>Abilities:</h4></th>
+        <td>
+            <ul id="details-abilities" class="details-abilities">
+
+            </ul>
         </td>
     </tr>
     
@@ -86,7 +88,10 @@ function getPokemonTypesInDetailsTemplate(pokemonTypeInDetails) {
 function getPokemonAbilitiesInDetailsTemplate(ability) {
     return `
 
-    <div class="ability-box"><h5>${ability.ability.name}</h5></div>
+
+    <li class="ability-box">
+        <h5>${ability.ability.name}</h5>
+    </li>
 
     `;
 }
