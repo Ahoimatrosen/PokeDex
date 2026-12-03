@@ -136,6 +136,12 @@ async function renderPokemonDetailsEvolution(currentPokemon) {
         currentEvolutionStage = currentEvolutionStage.evolves_to[0];
     }
     evolutionChainList.push(currentEvolutionStage.species.name);
+    document.getElementById("evolution-container").innerHTML = "";
+    for (let indexEvolutionChain = 0; indexEvolutionChain < evolutionChainList.length; indexEvolutionChain++) {
+        const evolutionStageName = evolutionChainList[indexEvolutionChain];
+        evolutionPokemonData = await getPokemonDetailsEvolutionData(evolutionStageName);
+        document.getElementById("evolution-container").innerHTML += getEvolutionContainerTemplate(evolutionPokemonData);
+    }
 
     console.log(evolutionChainList);
 }

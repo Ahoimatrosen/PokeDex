@@ -165,6 +165,27 @@ h1 {
     padding: 8px;
 }
 
+.tab-content {
+    width: 100%;
+    height: 100%;
+}
+
+.tab-pane {
+    height: 100%;
+}
+
+.evolution-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+.evolution-container img {
+    width: 35%;
+}
+
 @media screen and (max-width: 400px) {
     h1 {
         font-size: 4rem;

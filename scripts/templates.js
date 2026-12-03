@@ -90,3 +90,12 @@ function getPokemonAbilitiesInDetailsTemplate(ability) {
 
     `;
 }
+
+function getEvolutionContainerTemplate(evolutionPokemonData) {
+    return `
+
+    <img src="${evolutionPokemonData.sprites.other["official-artwork"].front_default}" alt="">
+
+    
+    `;
+}
