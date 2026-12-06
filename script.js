@@ -102,7 +102,7 @@ function renderPokemonDetailsAbilitiesInGeneralTable(currentPokemon) {
 }
 
 function renderPokemonDetailsHeader(currentPokemon) {
-    document.getElementById("offcanvas-pokemon-name").innerHTML = currentPokemon.name.toUpperCase();
+    document.getElementById("offcanvas-pokemon-name").innerHTML = capitalizeFirstLetter(currentPokemon.name);
     document.getElementById("offcanvas-pokemon-id").innerHTML = "#" + currentPokemon.id;
     document.getElementById("offcanvas-pokemon-img").setAttribute("src", currentPokemon.sprites.other["official-artwork"].front_default);
     document.getElementById("offcanvas-header").setAttribute("class", currentPokemon.types[0].type.name + "-type-background");
@@ -155,4 +155,8 @@ async function getPokemonDetailsEvolutionData(evolutionPokemonName) {
         let pokemonEvolutionResponseJson = await pokemonEvolutionResponse.json();
         return pokemonEvolutionResponseJson;
     }
+}
+
+function capitalizeFirstLetter(val) {
+    return String(val).charAt(0).toUpperCase() + String(val).slice(1);
 }

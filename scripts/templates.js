@@ -3,9 +3,9 @@ function getPokemonCardTemplate(pokemonInfo) {
     return `
         <div onclick="fillPokemonDetails(${pokemonInfo.id})"
             data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight"
-            id="pokemon${pokemonInfo.id}" class="card m-3 ${pokemonInfo.types[0].type.name}-type-background" style="width: 18rem">
+            id="pokemon${pokemonInfo.id}" class="card m-3 ${pokemonInfo.types[0].type.name}-type-background" >
             <header class="d-flex justify-content-between card-background">
-                <h4 class="mt-2 mb-0">${pokemonInfo.name.toUpperCase()}</h4>
+                <h4 class="mt-2 mb-0">${capitalizeFirstLetter(pokemonInfo.name)}</h4>
                 <h4 class="mt-2 mb-0">#${pokemonInfo.id}</h4>
             </header>
             <div class="card-body">    
@@ -90,7 +90,7 @@ function getPokemonAbilitiesInDetailsTemplate(ability) {
 
 
     <li class="ability-box">
-        <h5>${ability.ability.name}</h5>
+        <h5>${capitalizeFirstLetter(ability.ability.name)}</h5>
     </li>
 
     `;

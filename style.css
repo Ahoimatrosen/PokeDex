@@ -36,17 +36,15 @@ h1 {
     backdrop-filter: blur(8px);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
     border-radius: 2rem;
+    transition: 250ms ease-out;
+    transform: scale(1) rotate(0deg);
+    width: 16rem;
 }
 
 .card:hover {
     cursor: pointer;
     transition: 250ms ease-out;
     transform: scale(1.075) rotate(-2deg);
-}
-
-.card:active {
-    transition: 250ms ease-out;
-    transform: scale(0.925);
 }
 
 .card-body > header {
@@ -194,8 +192,67 @@ h1 {
     width: 35%;
 }
 
+.nav-link {
+    color: #09cf81;
+    padding: 0.8rem;
+}
+
+.nav-link:hover {
+    color: #09cf81;
+}
+
+.progress-bar {
+    background-color: #077b4d;
+}
+
+.row {
+    justify-content: center;
+}
 @media screen and (max-width: 400px) {
     h1 {
         font-size: 4rem;
+    }
+}
+
+@media screen and (max-height: 700px) {
+    h1 {
+        font-size: 3rem;
+        margin: 24px;
+    }
+
+    .card-img {
+        width: 50%;
+    }
+    .card-body {
+        display: flex;
+        justify-content: center;
+        padding: 0;
+    }
+
+    .card > footer > div > img {
+        height: 30px;
+    }
+}
+
+@media screen and (max-height: 450px) {
+    h1 {
+        font-size: 2rem;
+        margin: 6px 6px 18px 6px;
+    }
+    .card > footer {
+        padding: 10px;
+    }
+}
+
+@media screen and (max-height: 400px) {
+    .card {
+        width: 12rem;
+    }
+    .card > header {
+        justify-content: center;
+    }
+
+    .card-img {
+        width: 50%;
     }
 }
