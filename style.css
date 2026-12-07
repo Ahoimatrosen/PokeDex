@@ -208,6 +208,26 @@ h1 {
 .row {
     justify-content: center;
 }
+
+.arrow-button {
+    border: none;
+    background-color: rgb(37, 37, 37);
+    color: white;
+}
+
+.arrow-button:hover {
+    transition: all 100ms ease-in;
+    transform: scale(1.15);
+}
+.arrow-button:active {
+    transition: all 50ms ease-in;
+    transform: scale(0.9);
+}
+.offcanvas-id-area {
+    display: flex;
+    justify-content: space-around;
+    width: 150px;
+}
 @media screen and (max-width: 400px) {
     h1 {
         font-size: 4rem;
@@ -215,6 +235,16 @@ h1 {
 }
 
 @media screen and (max-height: 700px) {
+    .offcanvas-pokemon-img {
+        display: none;
+    }
+
+    .offcanvas-header {
+        justify-content: center;
+    }
+}
+
+@media screen and (max-height: 750px) {
     h1 {
         font-size: 3rem;
         margin: 24px;
@@ -223,6 +253,7 @@ h1 {
     .card-img {
         width: 50%;
     }
+
     .card-body {
         display: flex;
         justify-content: center;
@@ -231,6 +262,10 @@ h1 {
 
     .card > footer > div > img {
         height: 30px;
+    }
+
+    .offcanvas-header {
+        padding: 2px;
     }
 }
 
