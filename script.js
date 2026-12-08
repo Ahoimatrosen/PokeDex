@@ -75,6 +75,7 @@ async function fillPokemonDetails(pokemonId) {
     renderPokemonDetailsAbilitiesInGeneralTable(currentPokemon);
     renderPokemonDetailsBaseStats(currentPokemon);
     renderPokemonDetailsEvolution(currentPokemon);
+    console.log(currentPokemon);
 }
 // speichert informationen eines pokemon in einem globalen array
 function savePokemonInfo(infoList) {
@@ -143,8 +144,6 @@ async function renderPokemonDetailsEvolution(currentPokemon) {
         evolutionPokemonData = await getPokemonDetailsEvolutionData(evolutionStageName);
         document.getElementById("evolution-container").innerHTML += getEvolutionContainerTemplate(evolutionPokemonData);
     }
-
-    console.log(evolutionChainList);
 }
 
 async function getPokemonDetailsEvolutionData(evolutionPokemonName) {
@@ -162,10 +161,38 @@ function capitalizeFirstLetter(val) {
     return String(val).charAt(0).toUpperCase() + String(val).slice(1);
 }
 
-function nextPokemon(currentPokemon) {
-    currentPokemon++;
+async function nextPokemon(currentId) {
+    const targetId = currentId + 1;
+    await showPokemonById(targetId);
 }
 
-function previousPokemon(currentPokemon) {
-    currentPokemon--;
+async function previousPokemon(currentId) {
+    if (currentId <= 1) {
+        return;
+    }
+    const targetId = currentId - 1;
+    await showPokemonById(targetId);
+}
+
+async function showPokemonById(targetId) {
+    let targetPokemon = allPokemon.find((pokemon) => pokemon.id === targetId);
+
+    if (!targetPokemon) {
+        const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${targetId}`);
+        if (!response.ok) {
+            return;
+        }
+        targetPokemon = await response.json();
+
+        const typePromises = targetPokemon.types.map((t) => fetch(t.type.url).then((res) => res.json()));
+        targetPokemon.singlePokemonType = await Promise.all(typePromises);
+        allPokemon.push(targetPokemon);
+    }
+
+    renderPokemonDetailsHeader(targetPokemon);
+    renderPokemonDetailsGeneralTable(targetPokemon);
+    renderPokemonDetailsTypesInGeneralTable(targetPokemon);
+    renderPokemonDetailsAbilitiesInGeneralTable(targetPokemon);
+    renderPokemonDetailsBaseStats(targetPokemon);
+    renderPokemonDetailsEvolution(targetPokemon);
 }

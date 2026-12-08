@@ -107,11 +107,11 @@ function getEvolutionContainerTemplate(evolutionPokemonData) {
 
 function getOffcanvasIdAreaTemplate(currentPokemon) {
     return `
-    <button id="offcanvas-previous-button" onclick="previousPokemon(${currentPokemon})" class="arrow-button">
+    <button id="offcanvas-previous-button" onclick="previousPokemon(${currentPokemon.id})" class="arrow-button">
         <img src="./img/left-arrow.svg" alt="left-arrow" />
     </button>
     <h4 id="offcanvas-pokemon-id" class="offcanvas-title"></h4>
-    <button id="offcanvas-next-button" onclick="nextPokemon(${currentPokemon})" class="arrow-button">
+    <button id="offcanvas-next-button" onclick="nextPokemon(${currentPokemon.id})" class="arrow-button">
         <img src="./img/right-arrow.svg" alt="right-arrow" />
     </button>
     `;
