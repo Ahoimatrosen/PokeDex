@@ -10,14 +10,13 @@ async function init() {
     console.log(allPokemon);
 }
 
-// holt die Namen und URLs der Pokemon
 async function getPokemonList(offset) {
     let POKE_API_POKEMON = `https://pokeapi.co/api/v2/pokemon?offset=${offset}&limit=20`;
     let pokemonListResponse = await fetch(POKE_API_POKEMON);
     let pokemonListResponseJson = await pokemonListResponse.json();
     return pokemonListResponseJson.results;
 }
-// holt die Infos der einzelnen Pokemon
+
 async function getPokemonInfoList(pokemonList) {
     const pokemonPromises = [];
     for (let indexPokemonList = 0; indexPokemonList < pokemonList.length; indexPokemonList++) {
@@ -26,7 +25,7 @@ async function getPokemonInfoList(pokemonList) {
     }
     return await Promise.all(pokemonPromises);
 }
-// lädt die typen eines pokemons aus api
+
 async function getSinglePokemonTypes(pokemonInfoList) {
     for (let indexPokemonInfoList = 0; indexPokemonInfoList < pokemonInfoList.length; indexPokemonInfoList++) {
         const singlePokemonTypePromises = [];
@@ -39,17 +38,32 @@ async function getSinglePokemonTypes(pokemonInfoList) {
     }
 }
 
-// lädt 20 mehr Pokemon
-async function loadMorePokemon() {
-    offset = offset + 20;
-    const nextPokemonList = await getPokemonList(offset);
-    const nextPokemonInfoList = await getPokemonInfoList(nextPokemonList);
-    const nextsinglePokemonTypes = await getSinglePokemonTypes(nextPokemonInfoList);
-    savePokemonInfo(nextPokemonInfoList);
+function setLoadingState(isLoading) {
+    const loadingScreenRef = document.getElementById("loading-screen");
+    const loadMoreButtonRef = document.getElementById("load-more-button");
 
-    renderPokemonInfo(nextPokemonInfoList);
+    if (loadingScreenRef) {
+        loadingScreenRef.classList.toggle("d-none", !isLoading);
+    }
+    if (loadMoreButtonRef) {
+        loadMoreButtonRef.disabled = isLoading;
+    }
 }
-// bildet Pokemonkarten ab
+
+async function loadMorePokemon() {
+    setLoadingState(true);
+    try {
+        offset = offset + 20;
+        const nextPokemonList = await getPokemonList(offset);
+        const nextPokemonInfoList = await getPokemonInfoList(nextPokemonList);
+        await getSinglePokemonTypes(nextPokemonInfoList);
+        savePokemonInfo(nextPokemonInfoList);
+        renderPokemonInfo(nextPokemonInfoList);
+    } finally {
+        setLoadingState(false);
+    }
+}
+
 function renderPokemonInfo(pokemonInfoList) {
     for (let indexPokemonInfoList = 0; indexPokemonInfoList < pokemonInfoList.length; indexPokemonInfoList++) {
         const pokemonCardRef = document.getElementById("pokemon-card");
@@ -58,26 +72,20 @@ function renderPokemonInfo(pokemonInfoList) {
         renderPokemonTypes(pokemonInfo);
     }
 }
-//bildet typen eines pokemon ab
+
 function renderPokemonTypes(pokemonInfo) {
     for (let indexPokemonTypes = 0; indexPokemonTypes < pokemonInfo.singlePokemonType.length; indexPokemonTypes++) {
         const pokemonTypesListRef = document.getElementById("types-list" + pokemonInfo.id);
-        pokemonType = pokemonInfo.singlePokemonType[indexPokemonTypes];
+        const pokemonType = pokemonInfo.singlePokemonType[indexPokemonTypes];
         pokemonTypesListRef.innerHTML += getTypesListTemplate(pokemonType);
     }
 }
-//füllt die detail-karte mit informationen
+
 async function fillPokemonDetails(pokemonId) {
     const currentPokemon = allPokemon.find((pokemon) => pokemon.id === pokemonId);
-    renderPokemonDetailsHeader(currentPokemon);
-    renderPokemonDetailsGeneralTable(currentPokemon);
-    renderPokemonDetailsTypesInGeneralTable(currentPokemon);
-    renderPokemonDetailsAbilitiesInGeneralTable(currentPokemon);
-    renderPokemonDetailsBaseStats(currentPokemon);
-    renderPokemonDetailsEvolution(currentPokemon);
-    console.log(currentPokemon);
+    renderAllPokemonDetails(currentPokemon);
 }
-// speichert informationen eines pokemon in einem globalen array
+
 function savePokemonInfo(infoList) {
     for (let indexAllPokemon = 0; indexAllPokemon < infoList.length; indexAllPokemon++) {
         const info = infoList[indexAllPokemon];
@@ -85,7 +93,7 @@ function savePokemonInfo(infoList) {
         allPokemon.push(info);
     }
 }
-//bildet pokemontypen in der detail-karte ab
+
 function renderPokemonDetailsTypesInGeneralTable(currentPokemon) {
     document.getElementById("details-types").innerHTML = "";
     for (let indexPokemonTypesInDetails = 0; indexPokemonTypesInDetails < currentPokemon.singlePokemonType.length; indexPokemonTypesInDetails++) {
@@ -93,7 +101,7 @@ function renderPokemonDetailsTypesInGeneralTable(currentPokemon) {
         document.getElementById("details-types").innerHTML += getPokemonTypesInDetailsTemplate(pokemonTypeInDetails);
     }
 }
-//bildet pokemon-fähigkeiten in der detail-karte ab
+
 function renderPokemonDetailsAbilitiesInGeneralTable(currentPokemon) {
     document.getElementById("details-abilities").innerHTML = "";
     for (let indexPokemonAbilitiesInDetails = 0; indexPokemonAbilitiesInDetails < currentPokemon.abilities.length; indexPokemonAbilitiesInDetails++) {
@@ -123,8 +131,7 @@ function renderPokemonDetailsBaseStats(currentPokemon) {
     }
 }
 
-async function renderPokemonDetailsEvolution(currentPokemon) {
-    let evolutionChainList = [];
+async function fetchEvolutionChainInfo(currentPokemon) {
     if (!currentPokemon.evolutionChainInfo) {
         let speciesResponse = await fetch(currentPokemon.species.url);
         let speciesResponseJson = await speciesResponse.json();
@@ -132,16 +139,27 @@ async function renderPokemonDetailsEvolution(currentPokemon) {
         let evolutionChainResponseJson = await evolutionChainResponse.json();
         currentPokemon.evolutionChainInfo = evolutionChainResponseJson;
     }
-    let currentEvolutionStage = currentPokemon.evolutionChainInfo.chain;
+    return currentPokemon.evolutionChainInfo;
+}
+
+function collectEvolutionChainList(evolutionChainInfo) {
+    let evolutionChainList = [];
+    let currentEvolutionStage = evolutionChainInfo.chain;
     while (currentEvolutionStage.evolves_to.length > 0) {
         evolutionChainList.push(currentEvolutionStage.species.name);
         currentEvolutionStage = currentEvolutionStage.evolves_to[0];
     }
     evolutionChainList.push(currentEvolutionStage.species.name);
+    return evolutionChainList;
+}
+
+async function renderPokemonDetailsEvolution(currentPokemon) {
+    const evolutionChainInfo = await fetchEvolutionChainInfo(currentPokemon);
+    const evolutionChainList = collectEvolutionChainList(evolutionChainInfo);
     document.getElementById("evolution-container").innerHTML = "";
     for (let indexEvolutionChain = 0; indexEvolutionChain < evolutionChainList.length; indexEvolutionChain++) {
         const evolutionStageName = evolutionChainList[indexEvolutionChain];
-        evolutionPokemonData = await getPokemonDetailsEvolutionData(evolutionStageName);
+        const evolutionPokemonData = await getPokemonDetailsEvolutionData(evolutionStageName);
         document.getElementById("evolution-container").innerHTML += getEvolutionContainerTemplate(evolutionPokemonData);
     }
 }
@@ -176,23 +194,32 @@ async function previousPokemon(currentId) {
 
 async function showPokemonById(targetId) {
     let targetPokemon = allPokemon.find((pokemon) => pokemon.id === targetId);
-
     if (!targetPokemon) {
-        const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${targetId}`);
-        if (!response.ok) {
-            return;
-        }
-        targetPokemon = await response.json();
-
-        const typePromises = targetPokemon.types.map((t) => fetch(t.type.url).then((res) => res.json()));
-        targetPokemon.singlePokemonType = await Promise.all(typePromises);
-        allPokemon.push(targetPokemon);
+        targetPokemon = await fetchAndCachePokemonById(targetId);
     }
+    if (!targetPokemon) {
+        return;
+    }
+    renderAllPokemonDetails(targetPokemon);
+}
 
-    renderPokemonDetailsHeader(targetPokemon);
-    renderPokemonDetailsGeneralTable(targetPokemon);
-    renderPokemonDetailsTypesInGeneralTable(targetPokemon);
-    renderPokemonDetailsAbilitiesInGeneralTable(targetPokemon);
-    renderPokemonDetailsBaseStats(targetPokemon);
-    renderPokemonDetailsEvolution(targetPokemon);
+function renderAllPokemonDetails(pokemon) {
+    renderPokemonDetailsHeader(pokemon);
+    renderPokemonDetailsGeneralTable(pokemon);
+    renderPokemonDetailsTypesInGeneralTable(pokemon);
+    renderPokemonDetailsAbilitiesInGeneralTable(pokemon);
+    renderPokemonDetailsBaseStats(pokemon);
+    renderPokemonDetailsEvolution(pokemon);
+}
+
+async function fetchAndCachePokemonById(targetId) {
+    const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${targetId}`);
+    if (!response.ok) {
+        return null;
+    }
+    const targetPokemon = await response.json();
+    const typePromises = targetPokemon.types.map((t) => fetch(t.type.url).then((res) => res.json()));
+    targetPokemon.singlePokemonType = await Promise.all(typePromises);
+    allPokemon.push(targetPokemon);
+    return targetPokemon;
 }

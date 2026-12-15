@@ -1,7 +1,7 @@
 //template für die pokemon-karten
 function getPokemonCardTemplate(pokemonInfo) {
     return `
-        <button onclick="fillPokemonDetails(${pokemonInfo.id})"
+        <button data-id="card" onclick="fillPokemonDetails(${pokemonInfo.id})"
             data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight"
             id="pokemon${pokemonInfo.id}" class="card m-3 ${pokemonInfo.types[0].type.name}-type-background" >
             <header class="d-flex justify-content-between card-background">
@@ -9,7 +9,7 @@ function getPokemonCardTemplate(pokemonInfo) {
                 <h4 class="mt-2 mb-0">#${pokemonInfo.id}</h4>
             </header>
             <div class="card-body">    
-                <img 
+                <img data-id="card-image"
                     src="${pokemonInfo.sprites.other["official-artwork"].front_default}" 
                     class="card-img mt-4 mb-4" 
                         alt="${pokemonInfo.name}" 
@@ -107,11 +107,11 @@ function getEvolutionContainerTemplate(evolutionPokemonData) {
 
 function getOffcanvasIdAreaTemplate(currentPokemon) {
     return `
-    <button id="offcanvas-previous-button" onclick="previousPokemon(${currentPokemon.id})" class="arrow-button">
+    <button data-id="prev-button" id="offcanvas-previous-button" onclick="previousPokemon(${currentPokemon.id})" class="arrow-button">
         <img src="./img/left-arrow.svg" alt="left-arrow" />
     </button>
     <h4 id="offcanvas-pokemon-id" class="offcanvas-title"></h4>
-    <button id="offcanvas-next-button" onclick="nextPokemon(${currentPokemon.id})" class="arrow-button">
+    <button data-id="next-button" id="offcanvas-next-button" onclick="nextPokemon(${currentPokemon.id})" class="arrow-button">
         <img src="./img/right-arrow.svg" alt="right-arrow" />
     </button>
     `;

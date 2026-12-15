@@ -1,3 +1,12 @@
+/* press-start-2p-regular - latin */
+@font-face {
+    font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: "Press Start 2P";
+    font-style: normal;
+    font-weight: 400;
+    src: url("../fonts/press-start-2p-v16-latin-regular.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
 :root {
     --grass-type-background: #78c850;
     --poison-type-background: #a040a0;
@@ -26,9 +35,33 @@ body {
 }
 
 h1 {
-    margin: 48px;
-    color: white;
-    font-size: 5rem;
+    font-family: "Press Start 2P";
+    font-size: 2.5rem;
+    color: red;
+}
+
+.main-header {
+    display: flex;
+    align-items: center;
+    height: 128px;
+    background-color: rgba(0, 0, 0, 0.2);
+    width: 100%;
+    margin-bottom: 64px;
+}
+
+.content-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+
+    padding: 32px;
+}
+
+.main-header img {
+    width: 70px;
+    height: 70px;
 }
 
 .card {
@@ -228,9 +261,52 @@ h1 {
     justify-content: space-around;
     width: 150px;
 }
-@media screen and (max-width: 400px) {
+.loading-screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    z-index: 1050;
+}
+@media screen and (max-width: 800px) {
     h1 {
-        font-size: 4rem;
+        font-size: 2rem;
+    }
+    .main-header img {
+        width: 55px;
+        height: 55px;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    .content-wrapper {
+        padding: 0;
+        flex-direction: column;
+    }
+    h1 {
+        font-size: 1.5rem;
+    }
+    .main-header img {
+        width: 40px;
+        height: 40px;
+    }
+    .main-header {
+        padding: 32px;
+    }
+    .content-wrapper {
+        align-items: start;
+    }
+    .logo-title-mobile {
+        width: 100%;
+    }
+}
+
+@media (min-width: 1440px) {
+    .content-wrapper {
+        padding: calc((100% - 1440px) / 2);
     }
 }
 
@@ -245,10 +321,10 @@ h1 {
 }
 
 @media screen and (max-height: 750px) {
-    h1 {
+    /* h1 {
         font-size: 3rem;
         margin: 24px;
-    }
+    } */
 
     .card-img {
         width: 50%;
@@ -270,10 +346,10 @@ h1 {
 }
 
 @media screen and (max-height: 450px) {
-    h1 {
+    /* h1 {
         font-size: 2rem;
         margin: 6px 6px 18px 6px;
-    }
+    } */
     .card > footer {
         padding: 10px;
     }
