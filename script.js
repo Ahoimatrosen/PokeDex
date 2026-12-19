@@ -223,3 +223,29 @@ async function fetchAndCachePokemonById(targetId) {
     allPokemon.push(targetPokemon);
     return targetPokemon;
 }
+
+function searchPokemon() {
+    const searchInputRef = document.getElementById("search-input");
+    const searchedPokemon = searchInputRef.value.trim().toLowerCase();
+    const pokemonCardRef = document.getElementById("pokemon-card");
+    const notFoundTextRef = document.getElementById("not-found-text");
+    let matches;
+
+    if (searchedPokemon.length === 0) {
+        notFoundTextRef.classList.add("d-none");
+        pokemonCardRef.innerHTML = "";
+        renderPokemonInfo(allPokemon);
+        return;
+    }
+    if (searchedPokemon.length < 3) {
+        return;
+    }
+    matches = allPokemon.filter((pokemon) => pokemon.name.toLowerCase().includes(searchedPokemon));
+    pokemonCardRef.innerHTML = "";
+    if (matches.length === 0) {
+        notFoundTextRef.classList.remove("d-none");
+        return;
+    }
+    notFoundTextRef.classList.add("d-none");
+    renderPokemonInfo(matches);
+}

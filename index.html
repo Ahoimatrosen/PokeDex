@@ -23,7 +23,8 @@
                     <img src="./img/pokeball-logo-transparent.png" alt="pokeball-logo" />
                     <h1 class="">PokeDex</h1>
                 </div>
-                <input data-id="search-input" type="text" />
+                <input id="search-input" data-id="search-input" type="text" />
+                <button data-id="search-button" type="button" onclick="searchPokemon()">Search</button>
             </div>
         </header>
         <!-- #endregion -->
@@ -136,6 +137,7 @@
             <!-- #region loading screen -->
             <div id="loading-screen" class="loading-screen d-none">...loading</div>
             <!-- #endregion -->
+            <p id="not-found-text" data-id="not-found" class="d-none">no match found</p>
         </main>
     </body>
 </html>
