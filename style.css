@@ -222,12 +222,13 @@ h1 {
 }
 
 .evolution-container img {
-    width: 35%;
+    width: 33%;
 }
 
 .nav-link {
     color: #09cf81;
     padding: 0.8rem;
+    white-space: nowrap;
 }
 
 .nav-link:hover {
@@ -246,26 +247,94 @@ h1 {
     background: transparent;
     border: none;
     padding: 0;
+    flex-shrink: 0;
 }
 
 .arrow-button:hover img {
     transform: scale(1.15);
     transition: transform 100ms ease-in;
 }
+
 .arrow-button:active {
     transition: all 50ms ease-in;
     transform: scale(0.9);
 }
+
+.modal-header-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 28px;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+#offcanvas-pokemon-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: clamp(0.95rem, 3vw, 1.3rem);
+}
+
 .offcanvas-id-area {
     display: grid;
-    grid-template-columns: 36px 1fr 36px;
+    grid-template-columns: 24px minmax(36px, auto) 24px;
     align-items: center;
     justify-items: center;
-    width: 150px;
+    gap: 2px;
+    width: auto;
+    flex-shrink: 0;
 }
+
+.pokemon-id-label {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    margin: 0;
+    font-size: clamp(0.9rem, 2.8vw, 1.2rem);
+}
+
+.modal-header-grid .btn-close {
+    flex-shrink: 0;
+    padding: 0;
+    margin: 2px;
+    width: 30px;
+    height: 30px;
+    justify-self: end;
+    border-radius: 50%;
+    background-size: 55%;
+    opacity: 1;
+}
+
+.modal-header-grid .btn-close:hover {
+    background-color: rgba(0, 0, 0, 0.75);
+    opacity: 1;
+}
+
+.modal-dialog {
+    margin: 1.5rem auto;
+}
+
+.modal-header.flex-column {
+    overflow: hidden;
+    max-width: 100%;
+}
+
+.offcanvas-pokemon-img {
+    width: auto;
+    max-width: 55%;
+    max-height: 180px;
+    object-fit: contain;
+}
+
 #offcanvas-pokemon-id {
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
+}
+
+.offcanvas-title {
+    min-width: 0;
+    overflow: hidden;
 }
 
 .loading-screen {
@@ -318,6 +387,10 @@ h1 {
     display: flex;
     align-items: center;
     gap: 24px;
+}
+
+.nav-tabs {
+    flex-wrap: nowrap;
 }
 
 @keyframes spinning-ball {
@@ -378,6 +451,29 @@ h1 {
     .to-the-top-button {
         display: none;
     }
+
+    .modal-body {
+        padding: 0.1rem;
+    }
+
+    .modal-header-grid {
+        grid-template-columns: minmax(0, 1fr) auto 24px;
+        gap: 4px;
+    }
+
+    .offcanvas-id-area {
+        grid-template-columns: 22px minmax(34px, auto) 22px;
+    }
+
+    .arrow-button img {
+        width: 16px;
+        height: 16px;
+    }
+
+    .modal-header-grid .btn-close {
+        width: 24px;
+        height: 24px;
+    }
 }
 
 @media (min-width: 1440px) {
@@ -387,11 +483,7 @@ h1 {
 }
 
 @media screen and (max-height: 700px) {
-    .offcanvas-pokemon-img {
-        display: none;
-    }
-
-    .offcanvas-header {
+    .modal-header {
         justify-content: center;
     }
 }
@@ -416,7 +508,7 @@ h1 {
         height: 30px;
     }
 
-    .offcanvas-header {
+    .modal-header {
         padding: 2px;
     }
 }

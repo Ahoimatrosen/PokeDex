@@ -114,11 +114,12 @@ function renderPokemonDetailsAbilitiesInGeneralTable(currentPokemon) {
 }
 
 function renderPokemonDetailsHeader(currentPokemon) {
+    const headerRef = document.getElementById("offcanvas-header");
     document.getElementById("offcanvas-pokemon-name").innerHTML = capitalizeFirstLetter(currentPokemon.name);
     document.getElementById("offcanvas-id-area").innerHTML = getOffcanvasIdAreaTemplate(currentPokemon);
-    document.getElementById("offcanvas-pokemon-id").innerHTML = "#" + currentPokemon.id;
     document.getElementById("offcanvas-pokemon-img").setAttribute("src", currentPokemon.sprites.other["official-artwork"].front_default);
-    document.getElementById("offcanvas-header").setAttribute("class", currentPokemon.types[0].type.name + "-type-background");
+
+    headerRef.className = "modal-header flex-column align-items-stretch " + currentPokemon.types[0].type.name + "-type-background";
 }
 
 function renderPokemonDetailsGeneralTable(currentPokemon) {

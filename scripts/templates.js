@@ -2,7 +2,7 @@
 function getPokemonCardTemplate(pokemonInfo) {
     return `
         <button data-id="card" onclick="fillPokemonDetails(${pokemonInfo.id})"
-            data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight"
+            data-bs-toggle="modal" data-bs-target="#exampleModal" aria-controls="offcanvasRight"
             id="pokemon${pokemonInfo.id}" class="card m-3 ${pokemonInfo.types[0].type.name}-type-background" >
             <header class="d-flex justify-content-between card-background">
                 <h4 class="mt-2 mb-0">${capitalizeFirstLetter(pokemonInfo.name)}</h4>
@@ -110,7 +110,7 @@ function getOffcanvasIdAreaTemplate(currentPokemon) {
     <button data-id="prev-button" id="offcanvas-previous-button" onclick="previousPokemon(${currentPokemon.id})" class="arrow-button">
         <img src="./img/left-arrow.svg" alt="left-arrow" />
     </button>
-    <h4 id="offcanvas-pokemon-id" class="offcanvas-title"></h4>
+    <h4 class="offcanvas-title pokemon-id-label">#${currentPokemon.id}</h4>
     <button data-id="next-button" id="offcanvas-next-button" onclick="nextPokemon(${currentPokemon.id})" class="arrow-button">
         <img src="./img/right-arrow.svg" alt="right-arrow" />
     </button>
