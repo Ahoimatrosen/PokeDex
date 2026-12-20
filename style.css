@@ -243,34 +243,92 @@ h1 {
 }
 
 .arrow-button {
+    background: transparent;
     border: none;
-    background-color: rgb(37, 37, 37);
-    color: white;
+    padding: 0;
 }
 
-.arrow-button:hover {
-    transition: all 100ms ease-in;
+.arrow-button:hover img {
     transform: scale(1.15);
+    transition: transform 100ms ease-in;
 }
 .arrow-button:active {
     transition: all 50ms ease-in;
     transform: scale(0.9);
 }
 .offcanvas-id-area {
-    display: flex;
-    justify-content: space-around;
+    display: grid;
+    grid-template-columns: 36px 1fr 36px;
+    align-items: center;
+    justify-items: center;
     width: 150px;
 }
+#offcanvas-pokemon-id {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
 .loading-screen {
     position: fixed;
     inset: 0;
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-direction: column;
     background: rgba(0, 0, 0, 0.6);
     color: #fff;
     z-index: 1050;
+    font-family: "Press Start 2P";
 }
+
+.loading-screen img {
+    height: 50%;
+    animation: spinning-ball 500ms linear infinite;
+}
+
+.pixel-font {
+    font-family: "Press Start 2P";
+}
+
+.not-found-text {
+    height: 10dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: white;
+    margin-top: 48px;
+    gap: 24px;
+}
+
+.search-bar {
+    background-color: #077b4d;
+    border: 2px black solid;
+    color: white;
+}
+
+.to-the-top-button {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+}
+
+.loading-buttons-container {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+@keyframes spinning-ball {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
 @media screen and (max-width: 800px) {
     h1 {
         font-size: 2rem;
@@ -301,6 +359,24 @@ h1 {
     }
     .logo-title-mobile {
         width: 100%;
+    }
+    .loading-buttons-container {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .loading-buttons-container > button {
+        margin: 10px;
+        margin-bottom: 0;
+    }
+}
+
+@media screen and (max-width: 450px) {
+    .to-the-top-button {
+        display: none;
     }
 }
 
@@ -365,5 +441,9 @@ h1 {
 
     .card-img {
         width: 50%;
+    }
+    .main-header {
+        height: 100px;
+        margin-bottom: 20px;
     }
 }

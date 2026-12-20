@@ -7,7 +7,6 @@ async function init() {
     const singlePokemonTypes = await getSinglePokemonTypes(pokemonInfoList);
     savePokemonInfo(pokemonInfoList);
     renderPokemonInfo(pokemonInfoList);
-    console.log(allPokemon);
 }
 
 async function getPokemonList(offset) {
@@ -52,6 +51,7 @@ function setLoadingState(isLoading) {
 
 async function loadMorePokemon() {
     setLoadingState(true);
+    document.getElementById("not-found-text").classList.add("d-none");
     try {
         offset = offset + 20;
         const nextPokemonList = await getPokemonList(offset);
@@ -229,23 +229,52 @@ function searchPokemon() {
     const searchedPokemon = searchInputRef.value.trim().toLowerCase();
     const pokemonCardRef = document.getElementById("pokemon-card");
     const notFoundTextRef = document.getElementById("not-found-text");
-    let matches;
 
+    if (!canSearchPokemon(searchedPokemon, notFoundTextRef, pokemonCardRef)) return;
+
+    const matches = filterMatchedPokemon(searchedPokemon, pokemonCardRef, notFoundTextRef, searchInputRef);
+    if (!matches) return;
+
+    renderSearchedPokemon(notFoundTextRef, searchInputRef, matches);
+}
+
+function triggerSearchPokemon(event) {
+    if (event.key === "Enter") searchPokemon();
+}
+
+function canSearchPokemon(searchedPokemon, notFoundTextRef, pokemonCardRef) {
     if (searchedPokemon.length === 0) {
         notFoundTextRef.classList.add("d-none");
         pokemonCardRef.innerHTML = "";
         renderPokemonInfo(allPokemon);
-        return;
+        return false;
     }
-    if (searchedPokemon.length < 3) {
-        return;
-    }
-    matches = allPokemon.filter((pokemon) => pokemon.name.toLowerCase().includes(searchedPokemon));
+    return searchedPokemon.length >= 3;
+}
+
+function filterMatchedPokemon(searchedPokemon, pokemonCardRef, notFoundTextRef, searchInputRef) {
+    const matches = allPokemon.filter((pokemon) => pokemon.name.toLowerCase().includes(searchedPokemon));
     pokemonCardRef.innerHTML = "";
     if (matches.length === 0) {
         notFoundTextRef.classList.remove("d-none");
-        return;
+        searchInputRef.value = "";
+        return null;
     }
+    return matches;
+}
+
+function renderSearchedPokemon(notFoundTextRef, searchInputRef, matches) {
     notFoundTextRef.classList.add("d-none");
     renderPokemonInfo(matches);
+    searchInputRef.value = "";
+}
+
+function reloadPokemon() {
+    const pokemonCardRef = document.getElementById("pokemon-card");
+    const notFoundTextRef = document.getElementById("not-found-text");
+    const searchInputRef = document.getElementById("search-input");
+    pokemonCardRef.innerHTML = "";
+    notFoundTextRef.classList.add("d-none");
+    searchInputRef.value = "";
+    renderPokemonInfo(allPokemon);
 }
