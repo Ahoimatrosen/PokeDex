@@ -16,7 +16,6 @@
     </head>
 
     <body onload="init()">
-        <!-- #region header -->
         <header class="main-header">
             <div class="content-wrapper">
                 <div class="d-flex align-items-end w-50 justify-content-between gap-3 logo-title-mobile">
@@ -29,14 +28,9 @@
                 </div>
             </div>
         </header>
-        <!-- #endregion -->
         <main data-id="content">
-            <!-- #region pokemon-cards -->
             <div class="container d-flex"><div id="pokemon-card" class="row row-cols-1 md:row-cols-2 g-4"></div></div>
-            <!-- #endregion -->
-            <!-- #region offcanvas pokemon-details -->
             <div data-id="dialog" class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasRight" aria-labelledby="offcanvasRightLabel">
-                <!-- #region offcanvas-header -->
                 <div id="offcanvas-header" class="offcanvas-header">
                     <div class="d-flex flex-column justify-content-center w-100">
                         <div>
@@ -58,10 +52,7 @@
                         </div>
                     </div>
                 </div>
-                <!-- #endregion -->
-                <!-- #region offcanvas-body -->
                 <div id="offcanvas-body" class="offcanvas-body card-background d-flex flex-column align-items-center">
-                    <!-- #region offcanvas-body-tabs -->
                     <ul class="nav nav-tabs" id="myTab" role="tablist">
                         <li class="nav-item" role="presentation">
                             <button
@@ -106,32 +97,19 @@
                             </button>
                         </li>
                     </ul>
-                    <!-- #endregion -->
-                    <!-- #region offcanvas-body-tabs-content -->
                     <div class="tab-content" id="myTabContent">
-                        <!-- #region offcanvas-body-tabs-content-general-table  -->
                         <div class="tab-pane fade show active" id="general-tab-pane" role="tabpanel" aria-labelledby="general-tab" tabindex="0">
                             <table class="general-table" id="general-table"></table>
                         </div>
-                        <!-- #endregion -->
-                        <!-- #region offcanvas-body-tabs-content-base-stats-table  -->
                         <div class="tab-pane fade" id="base-stats-tab-pane" role="tabpanel" aria-labelledby="base-stats-tab" tabindex="0">
                             <table id="base-stats-table"></table>
                         </div>
-                        <!-- #endregion -->
-
-                        <!-- offcanvas-body-tabs-content-evolution  -->
                         <div class="tab-pane fade" id="evolution-tab-pane" role="tabpanel" aria-labelledby="evolution-tab" tabindex="0">
                             <div class="evolution-container" id="evolution-container"></div>
                         </div>
-                        <!-- #endregion -->
                     </div>
-                    <!-- #endregion -->
                 </div>
-                <!-- #endregion -->
             </div>
-            <!-- #endregion -->
-            <!-- #region loading button -->
             <div class="w-100 d-flex justify-content-center loading-buttons-container">
                 <button
                     data-id="load-more-button"
@@ -147,13 +125,10 @@
                     Reload All
                 </button>
             </div>
-            <!-- #endregion -->
-            <!-- #region loading screen -->
             <div id="loading-screen" class="loading-screen d-none">
                 <p class="">...loading</p>
                 <img src="./img/pokeball-logo-transparent.png" alt="pokemon-lading-logo" />
             </div>
-            <!-- #endregion -->
             <p id="not-found-text" data-id="not-found" class="d-none pixel-font not-found-text">no match found</p>
 
             <a href="#" class="to-the-top-button btn btn-success btn-lg m-0">Top</a>
