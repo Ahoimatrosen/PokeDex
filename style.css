@@ -211,6 +211,33 @@ h1 {
 
 .tab-pane {
     height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.general-table {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.base-stats-table {
+    width: 75%;
+    display: flex;
+    align-items: space-between;
+    flex-direction: column;
+}
+
+.base-stats-table tr {
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+}
+
+.base-stats-table th {
+    width: 50%;
+    text-align: end;
 }
 
 .evolution-container {
